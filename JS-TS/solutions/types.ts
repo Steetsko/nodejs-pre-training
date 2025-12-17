@@ -1,9 +1,17 @@
-interface Todo {
-
-}
-
 enum TodoStatus {
-
+  PENDING,
+  IN_PROGRESS,
+  COMPLETED
 }
 
-export { Todo, TodoStatus };
+interface Todo {
+  id: number;
+  title: string;
+  description?: string;
+  status: TodoStatus;
+  readonly createdAt: Date;
+}
+
+type NewTodo = Omit<Todo, 'id' | 'createdAt'>;
+
+export { Todo, TodoStatus, NewTodo };
